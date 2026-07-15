@@ -144,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
       submitBtn.classList.add("is-loading");
       submitBtn.innerHTML = '<span class="btn-spinner"></span>Enviando...';
 
-      const whatsappNumber = "5511952941280";
+      const whatsappNumber = "5511999999999";
       let msg = `Confirmação de presença:%0A`;
       msg += `Nome: ${nome.value}%0A`;
       msg += `Telefone: ${telefone.value}%0A`;
