@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Casamento - Nome 1 & Nome 2</title>
+    <!-- Icone do titulo -->
+    <link
+      rel="shortcut icon"
+      href="/frontend/assets/casamento_head.png"
+      type="image/x-icon"
+    />
+    <!-- Fontes do Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <meta
+      name="description"
+      content="Landing page do casamento de Matheus & Giovana — confirmação de presença, detalhes do evento, galeria e lista de presentes."
+    />
+    <!-- Mensagem de erro do form -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Css -->
+    <link rel="stylesheet" href="frontend/index.css" />
+    <!-- Js -->
+    <script src="/frontend/index.js" defer></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <!-- Envio do e-mail -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="js/message.js"></script>
+  </head>
+  <body>
+    <!--Pop-UP para mensagem do form  -->
+    <div
+      id="alertContainer"
+      class="position-fixed top-0 start-50 translate-middle-x mt-3"
+      style="z-index: 9999"
+    ></div>
+    <!-- Barra de navegação e cabeçalho -->
+    <header class="nav-wrap">
+      <nav class="navbar">
+        <a class="logo" href="#home">Nome1 & Nome2</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+          <i class="bi bi-list"></i>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#historia">História</a></li>
+          <li><a href="#presentes">Lista de Presentes</a></li>
+          <li><a href="#rsvp">Confirmar Presença</a></li>
+          <li><a href="#evento">Informações</a></li>
+        </ul>
+      </nav>
+    </header>
+    <!-- Corpo do site -->
+    <main>
+      <!-- Hero Section / Cabeçalho -->
+      <section id="home" class="hero">
+        <div class="hero-content">
+          <h1 class="couple-names">Nome1 &amp; Nome2</h1>
+          <p class="hero-sub">
+            Faltam <span id="countdown">— dias</span> para o grande dia
+          </p>
+          <p class="verse">
+            “Acima de tudo, porém, revistam-se do amor, que é o elo perfeito.” —
+            Colossenses 3:14 !
+          </p>
+        </div>
+      </section>
+      <!-- Section História dos noivos -->
+      <section id="historia" class="section container reveal">
+        <h2>História dos Noivos</h2>
+        <div class="story-grid">
+          <div class="story-carousel">
+            <div class="carousel-track">
+              <img
+                src="/frontend/assets/Fotos_do_Casal/momento_1.jpg"
+                alt="Momento 1"
+                class="story-img"
+              />
+              <img
+                src="/frontend/assets/Fotos_do_Casal/momento_2.jpg"
+                alt="Momento 2"
+                class="story-img"
+              />
+              <img
+                src="/frontend/assets/Fotos_do_Casal/momento_3.jpg"
+                alt="Momento 3"
+                class="story-img"
+              />
+              <img
+                src="/frontend/assets/Fotos_do_Casal/momento_4.jpg"
+                alt="Momento 4"
+                class="story-img"
+              />
+              <img
+                src="/frontend/assets/Fotos_do_Casal/momento_5.jpg"
+                alt="Momento 5"
+                class="story-img"
+              />
+              <img
+                src="/frontend/assets/Fotos_do_Casal/momento_6.jpg"
+                alt="Momento 6"
+                class="story-img"
+              />
+              <img
+                src="/frontend/assets/Fotos_do_Casal/momento_7.jpg"
+                alt="Momento 7"
+                class="story-img"
+              />
+              <img
+                src="/frontend/assets/Fotos_do_Casal/momento_8.jpg"
+                alt="Momento 8"
+                class="story-img"
+              />
+            </div>
+          </div>
+          <!-- Traços indicadores -->
+          <div class="story-indicators" id="storyIndicators"></div>
+          <div class="story-text">
+            <p><strong>Como nos conhecemos:</strong> Breve história do casal</p>
+            <p><strong>O pedido:</strong> Breve história do casal</p>
+          </div>
+        </div>
+      </section>
+      <!-- Detalhes do evento -->
+      <section id="evento" class="section info-section reveal">
+        <h2>Detalhes do Evento</h2>
+        <div class="info-cards">
+          <div class="card-1">
+            <h3>
+              <i class="bi bi-flower1"></i>
+              Cerimônia
+            </h3>
+            <p>
+              <strong>Data:</strong>
+              <span id="eventDate">25 de abril de 2027</span>
+            </p>
+            <p><strong>Horário:</strong> 15:00 hrs</p>
+            <p>
+              <strong>Local:</strong> Porto São Jorge - Estr. dos Camponeses, N°
+              800 <br />
+              Finco - São Bernardo do Campo - SP
+            </p>
+          </div>
+          <div class="map-emb">
+            <iframe
+              title="Mapa da cerimônia"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.0072214872366!2d-46.544095524663014!3d-23.782757178648357!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce3fc812f6245f%3A0x667c238db2147681!2sPorto%20S%C3%A3o%20Jorge!5e0!3m2!1spt-BR!2sbr!4v1762806719481!5m2!1spt-BR!2sbr"
+              allowfullscreen=""
+              loading="lazy"
+            ></iframe>
+          </div>
+          <div class="card-2">
+            <h3>
+              <i class="bi bi-palette"></i>
+              Dress Code
+            </h3>
+            <h4>🌾 Dress Code – Campo Chic</h4>
+            <p>
+              Para harmonizar com o clima do nosso casamento, que acontecerá ao
+              ar livre em meio ao campo, convidamos vocês a adotarem um traje
+              Campo Chic — leve, elegante e em sintonia com a natureza. <br />
+              Sugerimos cores claras, neutras que harmonizam com a proposta da
+              cerimônia. <br />
+              Tecidos naturais, como linho e algodão, são muito bem-vindos e
+              combinam perfeitamente com a atmosfera do evento e garante
+              conforto de todos sem perder a sofisticação. <br />
+              <strong
+                >Pedimos apenas que evitem tons terrosos e preto, pois fazem
+                parte da paleta escolhida para padrinhos e madrinhas.</strong
+              >
+            </p>
+            <h4>Sugestões:</h4>
+            <p>
+              <strong>Homens:</strong> Camisa, calça social ou chino, blazer
+              leve ou colete (gravata opcional). <br />
+              <strong>Mulheres:</strong> Vestidos fluidos, macacões ou
+              composições leves em tons suaves.
+            </p>
+          </div>
+          <div class="card-3">
+            <h3>
+              <i class="bi bi-info-circle"></i>
+              Mais Informações
+            </h3>
+            <h4>Recepção:</h4>
+            <p>
+              Haverá estacionamento no local com serviço de voucher pelo valor
+              de R$ 35,00. Areas e banheiros acessiveis para pessoas com
+              dificuldade de mobilidade, será servido um café minutos antes da
+              cerimonia começar. Aconselhamos que levem guarda chuvas em caso de
+              mudança no clima. <br />Após final da cerimonia será servido as
+              entradas e o jantar no salão do evento. - Não será permitido a
+              entrada após o inicio da cerimonia.
+            </p>
+            <h4>Observações:</h4>
+            <p>
+              - Não será permitido a entrada após o inicio da cerimonia. <br />
+              - Guardanapos, louças entre outros fazem parte do espaço, por
+              favor não levar embora, será entegue lembrancinhas no final do
+              evento.
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Seção de Presença -->
+      <section id="rsvp" class="section rsvp-section reveal">
+        <h2>Confirmação de Presença</h2>
+        <p>
+          Sua confirmação é muito importante para nos ajudar na organização do
+          evento.
+        </p>
+
+        <form id="rsvpForm" class="form-grid" novalidate>
+          <label for="nome">Nome Completo:</label>
+          <input
+            id="nome"
+            name="nome"
+            type="text"
+            placeholder="Digite seu nome completo"
+            required
+          />
+
+          <label for="telefone">Telefone para contato:</label>
+          <input
+            id="telefone"
+            name="telefone"
+            type="tel"
+            placeholder="Telefone"
+            required
+          />
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary">
+              Confirmar Presença
+            </button>
+          </div>
+        </form>
+
+        <div id="rsvpMessage" class="form-message" aria-live="polite"></div>
+      </section>
+      <!-- Galeria de Mensagens -->
+      <section id="galeria" class="section message-section reveal">
+        <h2>Mensagem</h2>
+        <p>Deixe aqui sua mensagem para o casal</p>
+        <form id="messageFor" class="message-form" novalidate>
+          <label for="msgNome">Nome Completo:</label>
+          <input
+            id="msgNome"
+            name="msgNome"
+            type="text"
+            placeholder="Como podemos te chamar ?"
+            required
+          />
+          <label for="mensagem">Mensagem:</label>
+          <textarea
+            name="mensagem"
+            id="mensagem"
+            placeholder="Deixe aqui seu recado carinhoso para os noivos..."
+            required
+          ></textarea>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Enviar Mensagem</button>
+          </div>
+        </form>
+        <div id="msgStatus" class="form-message" aria-live="polite"></div>
+      </section>
+      <!-- Lista de Presentes -->
+      <section id="presentes" class="section gifts-section reveal">
+        <h2>Lista de Presentes</h2>
+        <p class="gifts-subtitle">Acesse a nossa lista ou contribua via Pix.</p>
+
+        <a
+          class="gifts-link"
+          href="https://www.amazon.com.br"
+          target="_blank"
+          rel="noopener"
+        >
+          <i class="bi bi-gift-fill"></i>
+          <span>Acessar lista de presentes</span>
+        </a>
+
+        <div class="gifts-carousel-wrapper">
+          <button class="carousel-btn prev" aria-label="Anterior">
+            <i class="bi bi-chevron-left" id="prevGifts"></i>
+          </button>
+
+          <div class="carousel-presents">
+            <div class="carousel-slids">
+              <div class="presente">
+                <img
+                  src="/frontend/assets/Pix/Presente_01.jpeg"
+                  alt="Passeio de Bug"
+                />
+                <h4>Passeio de Bug</h4>
+                <button data-modal="mod1" class="open-modal btn primary">
+                  Contribuir
+                </button>
+              </div>
+              <div class="presente">
+                <img src="/frontend/assets/Pix/Presente_02.jpg" alt="Jantar" />
+                <h4>Jantar</h4>
+                <button data-modal="mod2" class="open-modal btn primary">
+                  Contribuir
+                </button>
+              </div>
+              <div class="presente">
+                <img
+                  src="/frontend/assets/Pix/Presente_03.jpg"
+                  alt="Passeio de Helicóptero"
+                />
+                <h4>Passeio de Helicóptero</h4>
+                <button data-modal="mod3" class="open-modal btn primary">
+                  Contribuir
+                </button>
+              </div>
+              <div class="presente">
+                <img
+                  src="/frontend/assets/Pix/Presente_04.jpg"
+                  alt="Passeio de Barco"
+                />
+                <h4>Passeio de Barco</h4>
+                <button data-modal="mod4" class="open-modal btn primary">
+                  Contribuir
+                </button>
+              </div>
+              <div class="presente">
+                <img
+                  src="/frontend/assets/Pix/Presente_05.jpg"
+                  alt="Noite no Hotel"
+                />
+                <h4>Noite no Hotel</h4>
+                <button data-modal="mod5" class="open-modal btn primary">
+                  Contribuir
+                </button>
+              </div>
+              <div class="presente">
+                <img
+                  src="/frontend/assets/Pix/Presente_06.jpg"
+                  alt="Café da manhã"
+                />
+                <h4>Café da Manhã</h4>
+                <button data-modal="mod6" class="open-modal btn primary">
+                  Contribuir
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-btn next" aria-label="Próximo">
+            <i class="bi bi-chevron-right" id="nextGifts"></i>
+          </button>
+        </div>
+
+        <!-- Dots de paginação (mantém igual) -->
+        <div class="gifts-pagination" id="giftsPagination"></div>
+      </section>
+      <!-- Informações Pix -->
+      <!-- Modal 1 -->
+      <div id="mod1" class="modal" aria-hidden="true">
+        <div class="modal-content">
+          <button class="close-modal modal-close" aria-label="Fechar">
+            <i class="bi bi-x-lg"></i>
+          </button>
+          <h3>Passeio de Bug</h3>
+          <p>Chave: <strong>casamento_mathegi@outlook.com</strong></p>
+          <img
+            src="/frontend/assets/Pix/Pix_Demostrativo.png"
+            alt="QrCode Pix"
+            class="pix-qr"
+          />
+        </div>
+      </div>
+      <!-- Modal 2 -->
+      <div id="mod2" class="modal" aria-hidden="true">
+        <div class="modal-content">
+          <button class="close-modal modal-close" aria-label="Fechar">
+            <i class="bi bi-x-lg"></i>
+          </button>
+          <h3>Jantar</h3>
+          <p>Chave: <strong>casamento_mathegi@outlook.com</strong></p>
+          <img
+            src="/frontend/assets/Pix/Qr_code.Exp.png"
+            alt="QrCode Pix"
+            class="pix-qr"
+          />
+        </div>
+      </div>
+      <!-- Modal 3 -->
+      <div id="mod3" class="modal" aria-hidden="true">
+        <div class="modal-content">
+          <button class="close-modal modal-close" aria-label="Fechar">
+            <i class="bi bi-x-lg"></i>
+          </button>
+          <h3>Passeio de Helicóptero</h3>
+          <p>Chave: <strong>casamento_mathegi@outlook.com</strong></p>
+          <img
+            src="/frontend/assets/Pix/Qr_code.Exp.png"
+            alt="QrCode Pix"
+            class="pix-qr"
+          />
+        </div>
+      </div>
+      <!-- Modal 4 -->
+      <div id="mod4" class="modal" aria-hidden="true">
+        <div class="modal-content">
+          <button class="close-modal modal-close" aria-label="Fechar">
+            <i class="bi bi-x-lg"></i>
+          </button>
+          <h3>Passeio de Barco</h3>
+          <p>Chave: <strong>casamento_mathegi@outlook.com</strong></p>
+          <img
+            src="/frontend/assets/Pix/Qr_code.Exp.png"
+            alt="QrCode Pix"
+            class="pix-qr"
+          />
+        </div>
+      </div>
+      <!-- Modal 5 -->
+      <div id="mod5" class="modal" aria-hidden="true">
+        <div class="modal-content">
+          <button class="close-modal modal-close" aria-label="Fechar">
+            <i class="bi bi-x-lg"></i>
+          </button>
+          <h3>Noite no Hotel</h3>
+          <p>Chave: <strong>casamento_mathegi@outlook.com</strong></p>
+          <img
+            src="/frontend/assets/Pix/Qr_code.Exp.png"
+            alt="QrCode Pix"
+            class="pix-qr"
+          />
+        </div>
+      </div>
+      <!-- Modal 6 -->
+      <div id="mod6" class="modal" aria-hidden="true">
+        <div class="modal-content">
+          <button class="close-modal modal-close" aria-label="Fechar">
+            <i class="bi bi-x-lg"></i>
+          </button>
+          <h3>Café da manhã</h3>
+          <p>Chave: <strong>casamento_mathegi@outlook.com</strong></p>
+          <img
+            src="/frontend/assets/Pix/Qr_code.Exp.png"
+            alt="QrCode Pix"
+            class="pix-qr"
+          />
+        </div>
+      </div>
+    </main>
+    <!-- Rodapé e final do site -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer__social">
+          <p class="footer__label">Instagram do casal</p>
+          <a
+            class="footer__social-link"
+            href="https://www.instagram.com.br"
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram do casal"
+            ><i class="bi bi-instagram"></i><span>@instagram do casal</span></a
+          >
+        </div>
+
+        <div class="footer__divider"></div>
+
+        <div class="footer__credits">
+          <p>
+            Feito com <i class="bi bi-heart-fill"></i> por Nome 1 &amp; Nome 2
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
